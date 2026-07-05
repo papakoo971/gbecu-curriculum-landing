@@ -15,10 +15,16 @@ export interface MaterialCard {
   links: MaterialLink[];
 }
 
+export interface TimelineItem {
+  text: string;
+  sub?: string[];               // 괄호 하위 항목 (예: "편제, 시수 배당")
+}
+
 export interface TimelinePhase {
-  period: string;               // 예: "전년 12월"
+  stage: string;                // 준비 / 편성 / 운영 / 평가
+  period: string;               // 예: "12월", "1~2월"
   accent: 'green' | 'orange' | 'purple' | 'brand';
-  items: string[];
+  items: TimelineItem[];
 }
 
 export interface QnaItem {

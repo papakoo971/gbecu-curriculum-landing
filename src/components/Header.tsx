@@ -20,10 +20,10 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="grid h-9 w-9 place-items-center rounded-md bg-brand-600 text-sm font-bold text-white">
-            경남
+            경북
           </div>
           <span className="text-sm font-semibold text-slate-700 sm:text-base">
-            경상남도교육청
+            경상북도교육청
           </span>
         </div>
 
