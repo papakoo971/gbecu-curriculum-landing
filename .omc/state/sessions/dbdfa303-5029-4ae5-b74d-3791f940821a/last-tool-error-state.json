@@ -1,7 +1,7 @@
 {
   "tool_name": "PowerShell",
-  "tool_input_preview": "{\"command\":\"Set-Location C:\\\\project\\\\GBEcu; npm run test 2>&1 | Select-Object -Last 15\",\"timeout\":60000,\"description\":\"Run tests - expect Timeline test to fail (module not found)\"}",
-  "error": "Exit code 1\n ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:29957:14\r\n ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:26993:18\r\n ❯ node_modules/vite/dist/node/chunks/node.js:27056:30\r\n ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27024:4\r\n ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:29745:14\r\n ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19729:26\r\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯...",
-  "timestamp": "2026-07-05T13:36:59.171Z",
+  "tool_input_preview": "{\"command\":\"Set-Location C:\\\\project\\\\GBEcu; npm run test 2>&1 | Select-Object -Last 8\",\"timeout\":60000,\"description\":\"Run tests - expect MaterialCards test to fail (module not found)\"}",
+  "error": "Exit code 1\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\r\n\r\n Test Files  1 failed | 2 passed (3)\r\n      Tests  2 passed (2)\r\n   Start at  22:38:24\r\n   Duration  2.15s (transform 78ms, setup 462ms, import 195ms, tests 46ms, environment 4.62s)",
+  "timestamp": "2026-07-05T13:38:27.385Z",
   "retry_count": 1
 }
