@@ -2,6 +2,7 @@ export type MaterialCategory = '준비' | '편성' | '운영' | '평가';
 
 export interface MaterialLink {
   label: string;
+  description: string;
   href: string;                 // 구글 드라이브 URL (임시: '#')
   type: 'view' | 'download';
 }
@@ -9,9 +10,10 @@ export interface MaterialLink {
 export interface MaterialCard {
   id: string;
   category: MaterialCategory;
+  number: string;               // 01 ~ 04
   title: string;
-  description: string;
-  icon: 'clipboard' | 'layout' | 'play' | 'check'; // lucide 아이콘 키
+  subtitle: string;             // 예: "여건 분석 및 비전 설정"
+  accent: 'blue' | 'green' | 'orange' | 'purple';
   links: MaterialLink[];
 }
 
@@ -23,11 +25,5 @@ export interface TimelineItem {
 export interface TimelinePhase {
   stage: string;                // 준비 / 편성 / 운영 / 평가
   period: string;               // 예: "12월", "1~2월"
-  accent: 'green' | 'orange' | 'purple' | 'brand';
   items: TimelineItem[];
-}
-
-export interface QnaItem {
-  question: string;
-  href: string;
 }

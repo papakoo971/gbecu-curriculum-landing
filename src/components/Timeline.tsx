@@ -1,74 +1,56 @@
 import { ChevronRight } from 'lucide-react';
 import { timeline } from '../data/timeline';
-import type { TimelinePhase } from '../data/types';
-
-const accent: Record<
-  TimelinePhase['accent'],
-  { bg: string; text: string; dot: string }
-> = {
-  green: { bg: 'bg-accent-green', text: 'text-accent-green', dot: 'bg-accent-green' },
-  brand: { bg: 'bg-brand-600', text: 'text-brand-600', dot: 'bg-brand-600' },
-  orange: { bg: 'bg-accent-orange', text: 'text-accent-orange', dot: 'bg-accent-orange' },
-  purple: { bg: 'bg-accent-purple', text: 'text-accent-purple', dot: 'bg-accent-purple' },
-};
 
 export default function Timeline() {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-lg ring-1 ring-slate-100">
-      <h3 className="mb-5 text-center text-base font-bold text-slate-800">
+    <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-slate-100">
+      <h3 className="mb-6 text-lg font-bold text-slate-800">
         학교교육과정 연간 업무 흐름
       </h3>
 
-      {/* 단계 헤더 (가로 흐름 + 화살표) */}
-      <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 xl:grid-cols-4">
-        {timeline.map((phase, i) => {
-          const a = accent[phase.accent];
-          return (
-            <div key={phase.stage} className="relative">
-              <div
-                className={`flex items-center justify-center gap-2 rounded-full ${a.bg} px-3 py-2 shadow-sm`}
-              >
-                <span
-                  className={`rounded-full bg-white px-2 py-0.5 text-xs font-bold ${a.text}`}
-                >
-                  {phase.stage}
-                </span>
-                <span className="text-sm font-semibold text-white">
-                  {phase.period}
-                </span>
-              </div>
+      {/* 단계 헤더: 이어진 초록 띠 + 원형 배지 */}
+      <div className="hidden xl:block">
+        <div className="flex h-9 items-stretch rounded-full bg-gradient-to-r from-teal-600 via-emerald-500 to-emerald-400">
+          {timeline.map((phase, i) => (
+            <div
+              key={phase.stage}
+              className="relative flex flex-1 items-center gap-2 pl-2"
+            >
+              <span className="grid h-14 w-14 shrink-0 -translate-y-0 place-items-center rounded-full border-[3px] border-emerald-500 bg-amber-50 text-sm font-bold text-emerald-700 shadow-sm">
+                {phase.stage}
+              </span>
+              <span className="text-base font-bold text-white">
+                {phase.period}
+              </span>
               {i < timeline.length - 1 && (
                 <ChevronRight
-                  className="absolute -right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-slate-300 xl:block"
+                  className="absolute right-1 h-5 w-5 text-white/90"
                   aria-hidden
                 />
               )}
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      {/* 단계별 세부 업무 */}
-      <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
-        {timeline.map((phase) => {
-          const a = accent[phase.accent];
-          return (
-            <ul key={phase.stage} className="space-y-1.5 px-1 pt-1">
+        {/* 단계별 세부 업무 (세로 구분선) */}
+        <div className="mt-4 grid grid-cols-4 divide-x divide-slate-200">
+          {timeline.map((phase) => (
+            <ul key={phase.stage} className="space-y-2 px-3 first:pl-1 last:pr-1">
               {phase.items.map((item) => (
                 <li key={item.text}>
-                  <div className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-700">
+                  <div className="flex items-start gap-1.5 text-[13px] leading-snug text-slate-800">
                     <span
-                      className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${a.dot}`}
+                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-700"
                       aria-hidden
                     />
                     <span className="font-medium">{item.text}</span>
                   </div>
                   {item.sub && (
-                    <ul className="mt-0.5 space-y-0.5 pl-3.5">
+                    <ul className="mt-0.5 space-y-0.5 pl-3">
                       {item.sub.map((s) => (
                         <li
                           key={s}
-                          className="text-[11px] leading-snug text-slate-400"
+                          className="text-xs leading-snug text-emerald-600"
                         >
                           ({s})
                         </li>
@@ -78,8 +60,47 @@ export default function Timeline() {
                 </li>
               ))}
             </ul>
-          );
-        })}
+          ))}
+        </div>
+      </div>
+
+      {/* 모바일/태블릿: 단계별 세로 나열 */}
+      <div className="space-y-6 xl:hidden">
+        {timeline.map((phase) => (
+          <div key={phase.stage}>
+            <div className="flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-emerald-400 py-1 pl-1 pr-4">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-emerald-500 bg-amber-50 text-sm font-bold text-emerald-700">
+                {phase.stage}
+              </span>
+              <span className="text-sm font-bold text-white">{phase.period}</span>
+            </div>
+            <ul className="mt-3 space-y-2 px-2">
+              {phase.items.map((item) => (
+                <li key={item.text}>
+                  <div className="flex items-start gap-1.5 text-[13px] leading-snug text-slate-800">
+                    <span
+                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-700"
+                      aria-hidden
+                    />
+                    <span className="font-medium">{item.text}</span>
+                  </div>
+                  {item.sub && (
+                    <ul className="mt-0.5 space-y-0.5 pl-3">
+                      {item.sub.map((s) => (
+                        <li
+                          key={s}
+                          className="text-xs leading-snug text-emerald-600"
+                        >
+                          ({s})
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );
