@@ -4,7 +4,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-[1400px] items-center gap-2.5 px-5 py-3">
         {/* 로고 파일: public/logo.png 에 저장하면 표시됩니다 */}
         <img
-          src="/logo.png"
+          src={`${import.meta.env.BASE_URL}logo.png`}
           alt="경상북도교육청 로고"
           className="h-9 w-auto"
         />
